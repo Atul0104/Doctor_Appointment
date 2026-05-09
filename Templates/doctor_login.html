@@ -1,0 +1,87 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Login</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('https://img.freepik.com/free-photo/international-worker-s-day-with-doctor-tools_23-2150269672.jpg?semt=ais_hybrid&w=740'); /* Replace with your preferred image */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 350px;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #0077b6;
+        }
+
+        .btn-face-login {
+            background-color: #0077b6;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-face-login:hover {
+            background-color: #023e8a;
+        }
+
+        footer {
+            position: absolute;
+            bottom: 15px;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+            color: #fff;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>Login as Doctor</h2>
+        <form method="POST" action="{% url 'doctor_login' %}">
+            {% csrf_token %}
+            <button type="button" class="btn-face-login" onclick="startFaceLogin()">Login with Face</button>
+        </form>
+    </div>
+
+    <footer>
+        &copy; 2025 Doctor Availability. All rights reserved.
+    </footer>
+
+    <script>
+        function startFaceLogin() {
+            // Redirect to face recognition route
+            window.location.href = "{% url 'authenticate_face' %}";
+        }
+    </script>
+
+</body>
+</html>

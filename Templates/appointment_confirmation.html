@@ -1,0 +1,169 @@
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Appointment Confirmed</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(120deg, #c2e9fb, #a1c4fd);
+            text-align: center;
+            padding: 50px;
+            animation: fadeIn 1.5s ease-in;
+        }
+        .confirmation-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            display: inline-block;
+            animation: slideIn 1s ease-out;
+        }
+        h1 {
+            color: #28a745;
+        }
+        p {
+            font-size: 1.2em;
+            color: #333;
+        }
+        .btn {
+            margin-top: 20px;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        @keyframes slideIn {
+            from {transform: translateY(50px); opacity: 0;}
+            to {transform: translateY(0); opacity: 1;}
+        }
+    </style>
+</head>
+<body>
+    <div class="confirmation-card">
+        <h1>✅ Appointment Confirmed!</h1>
+        <p>Dear {{ patient.full_name }},</p>
+        <p>Your appointment with <strong>Dr. {{ doctor.full_name }}</strong><br>
+           on <strong>{{ appointment.appointment_date }}</strong> at <strong>{{ appointment.appointment_time }}</strong><br>
+           has been successfully booked.</p>
+        <p>We've also sent a confirmation to <strong>{{ patient.user.email }}</strong>.</p>
+        <a href="{% url 'patient_dashboard' %}" class="btn">Back to Dashboard</a>
+    </div>
+</body>
+</html> {% endcomment %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Appointment Confirmation</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #a1c4fd, #c2e9fb);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .confirmation-box {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 40px 50px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      max-width: 600px;
+      animation: popUp 0.7s ease;
+    }
+
+    @keyframes popUp {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .checkmark {
+      font-size: 60px;
+      color: #4CAF50;
+      margin-bottom: 20px;
+      animation: bounce 0.6s ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      color: #333;
+      font-size: 28px;
+    }
+
+    .details {
+      margin-top: 20px;
+      text-align: left;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #444;
+      background: #f9f9f9;
+      border-radius: 8px;
+      padding: 15px 20px;
+    }
+
+    .btn {
+      margin-top: 30px;
+      display: inline-block;
+      background-color: #4CAF50;
+      color: white;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #43a047;
+    }
+  </style>
+</head>
+<body>
+  <div class="confirmation-box">
+    <div class="checkmark">✅</div>
+    <h1>Appointment Confirmed!</h1>
+    <p><strong>Dear {{ patient.Fullname }},</strong></p>
+    <p>Your appointment with <strong>Dr. {{ doctor.name }}</strong> has been successfully booked.</p>
+
+    <div class="details">
+      <p><strong>👨‍⚕️ Doctor:</strong> Dr. {{ doctor.name }}</p>
+      <p><strong>📅 Appointment Date & Time:</strong><br>{{ appointment.appointment_date }}</p>
+      <p><strong>📨 Email sent to:</strong> {{ patient.email }}</p>
+      {% if appointment.message %}
+        <p><strong>📝 Your Message:</strong> {{ appointment.message }}</p>
+      {% endif %}
+    </div>
+
+    <a class="btn" href="{% url 'patient_dashboard' %}">🔙 Back to Dashboard</a>
+  </div>
+</body>
+</html>

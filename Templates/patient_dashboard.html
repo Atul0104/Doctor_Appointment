@@ -1,0 +1,160 @@
+
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Patient Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet"/>
+    <style>
+      body {
+        background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+      .sidebar {
+        height: 100vh;
+        width: 250px;
+        background-color: #1565c0;
+        position: fixed;
+        top: 0;
+        left: 0;
+        transition: width 0.3s;
+        z-index: 1000;
+        color: white;
+        overflow-x: hidden;
+      }
+      .sidebar.collapsed {
+        width: 70px;
+      }
+      .sidebar a {
+        display: flex;
+        align-items: center;
+        padding: 15px 20px;
+        color: white;
+        text-decoration: none;
+      }
+      .sidebar a i {
+        min-width: 30px;
+        text-align: center;
+        font-size: 1.2rem;
+      }
+      .sidebar.collapsed a span {
+        display: none;
+      }
+      .main-content {
+        margin-left: 250px;
+        padding: 20px;
+        transition: margin-left 0.3s;
+      }
+      .main-content.collapsed {
+        margin-left: 70px;
+      }
+      .card {
+        border-radius: 20px;
+        background: white;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+      }
+      .icon-box {
+        width: 60px;
+        height: 60px;
+        background-color: #e3f2fd;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto 10px;
+      }
+      .icon-box i {
+        font-size: 24px;
+        color: #0d47a1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar" id="sidebar">
+      <a href="#"><i class="bi bi-box-arrow-in-right"></i> <span class="ms-2">Login</span></a>
+      <a href="#"><i class="bi bi-person-plus"></i> <span class="ms-2">Register</span></a>
+      <a href="{% url 'create_patient_profile' %}"><i class="bi bi-person-circle"></i> <span class="ms-2">Create Profile</span></a>
+      <a href="{% url 'search_hospital' %}"><i class="bi bi-hospital"></i> <span class="ms-2">Search Hospital</span></a>
+      <a href="{% url 'view_doctors' %}"><i class="bi bi-person-lines-fill"></i> <span class="ms-2">Doctor List</span></a>
+      {% comment %} <a href="#"><i class="bi bi-eye"></i> <span class="ms-2">Doctor Status</span></a>
+      <a href=""><i class="bi bi-calendar2-check"></i> <span class="ms-2">Book Appointment</span></a> {% endcomment %}
+      <a href="{% url 'logout' %}"><i class="bi bi-check2-circle"></i> <span class="ms-2">Logout</span></a>
+    </div>
+  
+    <div class="main-content" id="main">
+      <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm rounded">
+        <div class="container-fluid">
+          <button class="btn btn-outline-primary" id="toggleSidebar"><i class="bi bi-list"></i></button>
+          <h5 class="ms-3 mb-0">Patient Dashboard</h5>
+        </div>
+      </nav>
+  
+      <!-- Welcome Message -->
+      <div class="mt-4">
+        <h4>Welcome, {{ patient.Fullname }}!</h4>
+        <p><strong>Patient ID:</strong> {{ patient.id }}</p>
+      </div>
+  
+      <!-- Info Cards -->
+      <div class="row mt-4 g-4">
+        <div class="col-md-4">
+          <div class="card p-4 text-center">
+            <div class="icon-box"><i class="bi bi-hospital"></i></div>
+            <h5>Search Hospital</h5>
+            <p>Find nearby hospitals for treatment.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 text-center">
+            <div class="icon-box"><i class="bi bi-person-lines-fill"></i></div>
+            <h5>View Doctors</h5>
+            <p>Browse doctor list and profiles.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 text-center">
+            <div class="icon-box"><i class="bi bi-calendar2-check"></i></div>
+            <h5>Book Appointment</h5>
+            <p>Schedule your visit conveniently.</p>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Doctors List -->
+      <h4 class="mt-5 mb-3">Available Doctors</h4>
+      <div class="row g-4">
+        {% for doctor in doctors %}
+          <div class="col-md-4">
+            <div class="card p-3">
+              <h5>{{ doctor.name }}</h5>
+              <p><strong>Specialization:</strong> {{ doctor.specialization }}</p>
+              <p><strong>Experience:</strong> {{ doctor.years_of_experience }} years</p>
+              <a href="{% url 'book_appointment' doctor.id %}" class="btn btn-primary mt-2">Book Appointment</a>
+            </div>
+          </div>
+        {% empty %}
+          <p class="text-muted">No doctors available at the moment.</p>
+        {% endfor %}
+      </div>
+    </div>
+  
+    <!-- Sidebar Toggle -->
+    <script>
+      const sidebar = document.getElementById("sidebar");
+      const main = document.getElementById("main");
+      const toggleBtn = document.getElementById("toggleSidebar");
+  
+      toggleBtn.addEventListener("click", () => {
+        sidebar.classList.toggle("collapsed");
+        main.classList.toggle("collapsed");
+      });
+    </script>
+  </body>
+  </html>
+  

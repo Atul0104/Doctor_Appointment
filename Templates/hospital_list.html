@@ -1,0 +1,26 @@
+<!-- hospital/templates/hospital/hospital_list.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital List</title>
+</head>
+<body>
+    <h1>Hospitals</h1>
+    <a href="{% url 'hospital_create' %}">Add New Hospital</a>
+    <ul>
+        {% for hospital in hospitals %}
+            <li>
+                <strong>{{ hospital.name }}</strong><br>
+                Address: {{ hospital.address }}<br>
+                Phone: {{ hospital.phone_number }}<br>
+                Email: {{ hospital.email }}<br>
+                Emergency Services: {% if hospital.emergency_services %} Yes {% else %} No {% endif %}<br>
+                Pharmacy Available: {% if hospital.has_pharmacy %} Yes {% else %} No {% endif %}<br>
+                <a href="{% url 'hospital_update' hospital.id %}">Edit</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

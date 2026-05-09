@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f8;
+            color: #333;
+        }
+        .sidebar {
+            height: 100vh;
+            width: 250px;
+            background-color: #4a148c;
+            position: fixed;
+            top: 0;
+            left: 0;
+            color: white;
+            transition: all 0.3s;
+            overflow-x: hidden;
+        }
+        .sidebar.collapsed {
+            width: 70px;
+        }
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .sidebar a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            transition: all 0.3s;
+        }
+        .main-content.collapsed {
+            margin-left: 70px;
+        }
+        .navbar {
+            background-color: #6a1b9a;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        .navbar h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .table thead {
+            background-color: #6a1b9a;
+            color: white;
+        }
+        .table tbody tr:hover {
+            background-color: #ede7f6;
+        }
+        .table td, .table th {
+            vertical-align: middle;
+        }
+        .actions a {
+            padding: 6px 12px;
+            color: white;
+            font-size: 14px;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .actions a.reject {
+            background-color: #dc3545;
+        }
+        .actions a:not(.reject) {
+            background-color: #28a745;
+        }
+        h2 {
+            margin-top: 40px;
+            color: #4a148c;
+            border-bottom: 2px solid #6a1b9a;
+            padding-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <a href="#"><i class="bi bi-building"></i> <span class="ms-2 d-none d-md-inline">Approve Hospital</span></a>
+        <a href="#"><i class="bi bi-person-badge"></i> <span class="ms-2 d-none d-md-inline">Approve Doctor</span></a>
+        <a href="{% url 'logout' %}"><i class="bi bi-box-arrow-right"></i> <span class="ms-2 d-none d-md-inline">Logout</span></a>
+    </div>
+
+    <div class="main-content" id="main">
+        <nav class="navbar shadow-sm">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-light me-3" id="toggleSidebar"><i class="bi bi-list"></i></button>
+                <h1 class="mb-0">Admin Dashboard</h1>
+            </div>
+        </nav>
+
+        <div class="container-fluid">
+            <!-- Pending Requests -->
+            <h2>Pending Requests</h2>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in pending_users %}
+                    <tr>
+                        <td>{{ user.user.username }}</td>
+                        <td>{{ user.role }}</td>
+                        <td>{{ user.status }}</td>
+                        <td class="actions">
+                            <a href="{% url 'approve_or_reject' user.user.id 'approve' %}">Approve</a>
+                            <a class="reject" href="{% url 'approve_or_reject' user.user.id 'reject' %}">Reject</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">No pending requests.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <!-- Doctors -->
+            <h2>Doctors</h2>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Specialization</th>
+                        <th>Hospital</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doctor in doctors %}
+                    <tr>
+                        <td>{{ doctor.name }}</td>
+                        <td>{{ doctor.specialization }}</td>
+                        <td>{{ doctor.hospital_name }}</td>
+                        <td>{{ doctor.availability_status }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">No doctors available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <!-- Hospitals -->
+            <h2>Hospitals</h2>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Address</th>
+                        <th>Phone Number</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for hospital in hospitals %}
+                    <tr>
+                        <td>{{ hospital.name }}</td>
+                        <td>{{ hospital.address }}</td>
+                        <td>{{ hospital.phone_number }}</td>
+                        <td>{{ hospital.email }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">No hospitals available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <!-- Patients -->
+            <h2>Patients</h2>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Date of Birth</th>
+                        <th>Gender</th>
+                        <th>Phone Number</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for patient in patients %}
+                    <tr>
+                        <td>{{ patient.Fullname }}</td>
+                        <td>{{ patient.date_of_birth }}</td>
+                        <td>{{ patient.gender }}</td>
+                        <td>{{ patient.phone_number }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">No patients available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const sidebar = document.getElementById("sidebar");
+        const main = document.getElementById("main");
+        const toggleBtn = document.getElementById("toggleSidebar");
+
+        toggleBtn.addEventListener("click", () => {
+            sidebar.classList.toggle("collapsed");
+            main.classList.toggle("collapsed");
+        });
+    </script>
+</body>
+</html>

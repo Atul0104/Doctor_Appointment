@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Appointment Confirmation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f7fc;
+            margin: 0;
+            padding: 0;
+        }
+
+        .email-container {
+            background: #ffffff;
+            padding: 30px;
+            margin: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #4CAF50;
+            text-align: center;
+            font-size: 24px;
+        }
+
+        p {
+            color: #333;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .appointment-details {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .appointment-details p {
+            margin: 5px 0;
+        }
+
+        .button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            text-decoration: none;
+            border-radius: 5px;
+            text-align: center;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <h1>✅ Appointment Confirmed!</h1>
+        <p>Dear {{ patient_name }},</p>
+        <p>Your appointment with <strong>Dr. {{ doctor_name }}</strong> has been successfully booked.</p>
+        <div class="appointment-details">
+            <p><strong>🗓️ Appointment Schedule:</strong><br>{{ appointment_schedule }}</p>
+        </div>
+        <p>Thank you for choosing our Hospital Portal! We look forward to your visit.</p>
+        <p>If you need to make any changes or cancellations, please visit your <a href="{% url 'patient_dashboard' %}" class="button">Patient Dashboard</a>.</p>
+    </div>
+</body>
+</html>

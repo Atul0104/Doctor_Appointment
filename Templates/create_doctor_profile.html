@@ -1,0 +1,242 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Create Doctor Profile</title>
+
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+    <style>
+        * {
+            font-family: 'Nunito', sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e6f4f9, #d6f0f5);
+            margin: 0;
+            padding: 0;
+            position: relative;
+        }
+
+        .container {
+            max-width: 850px;
+            margin-top: 50px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            background-color: #00a8cc;
+            color: white;
+            text-align: center;
+            font-weight: 600;
+            padding: 20px;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #00a8cc;
+            box-shadow: 0 0 5px rgba(0, 168, 204, 0.4);
+        }
+
+        button {
+            background-color: #00a8cc;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 25px;
+            font-size: 16px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #007c91;
+            transform: translateY(-2px);
+            cursor: pointer;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            color: #00a8cc;
+            margin-bottom: 40px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        .error-message {
+            color: red;
+            font-size: 0.875rem;
+        }
+
+        .success-message {
+            color: green;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Create Your Doctor Profile</h1>
+
+        <!-- Back to Dashboard Button -->
+        <div class="d-flex justify-content-start mb-3">
+            <a href="{% url 'doctor_dashboard' %}" class="btn btn-outline-primary">
+                <i class="bi bi-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>Profile Information</h3>
+            </div>
+            <div class="card-body">
+
+                <!-- Success/Error Message Display -->
+                {% if messages %}
+                    <div class="alert alert-dismissible fade show mt-3" role="alert">
+                        {% for message in messages %}
+                            <p>{{ message }}</p>
+                        {% endfor %}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <!-- Name -->
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" class="form-control {% if form.name.errors %}is-invalid{% endif %}" id="name" name="name" placeholder="Enter your full name" value="{{ form.name.value }}" required>
+                        {% for error in form.name.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    
+                    <!-- Specialization -->
+                    <div class="form-group">
+                        <label for="specialization">Specialization</label>
+                        <input type="text" class="form-control {% if form.specialization.errors %}is-invalid{% endif %}" id="specialization" name="specialization" placeholder="Enter your specialization" value="{{ form.specialization.value }}" required>
+                        {% for error in form.specialization.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Qualifications -->
+                    <div class="form-group">
+                        <label for="qualifications">Qualifications</label>
+                        <input type="text" class="form-control {% if form.qualifications.errors %}is-invalid{% endif %}" id="qualifications" name="qualifications" placeholder="Enter your qualifications" value="{{ form.qualifications.value }}" required>
+                        {% for error in form.qualifications.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Years of Experience -->
+                    <div class="form-group">
+                        <label for="years_of_experience">Years of Experience</label>
+                        <input type="number" class="form-control {% if form.years_of_experience.errors %}is-invalid{% endif %}" id="years_of_experience" name="years_of_experience" placeholder="Enter your years of experience" value="{{ form.years_of_experience.value }}" required>
+                        {% for error in form.years_of_experience.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Contact Number -->
+                    <div class="form-group">
+                        <label for="contact_number">Contact Number</label>
+                        <input type="tel" class="form-control {% if form.contact_number.errors %}is-invalid{% endif %}" id="contact_number" name="contact_number" placeholder="Enter your contact number" value="{{ form.contact_number.value }}" required>
+                        {% for error in form.contact_number.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" class="form-control {% if form.email.errors %}is-invalid{% endif %}" id="email" name="email" placeholder="Enter your email" value="{{ form.email.value }}" required>
+                        {% for error in form.email.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Hospital Name -->
+                    <div class="form-group">
+                        <label for="hospital_name">Hospital Name</label>
+                        <input type="text" class="form-control {% if form.hospital_name.errors %}is-invalid{% endif %}" id="hospital_name" name="hospital_name" placeholder="Enter your hospital name" value="{{ form.hospital_name.value }}" required>
+                        {% for error in form.hospital_name.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Hospital Address -->
+                    <div class="form-group">
+                        <label for="hospital_address">Hospital Address</label>
+                        <textarea class="form-control {% if form.hospital_address.errors %}is-invalid{% endif %}" id="hospital_address" name="hospital_address" rows="4" placeholder="Enter your hospital address" required>{{ form.hospital_address.value }}</textarea>
+                        {% for error in form.hospital_address.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Availability Status -->
+                    <div class="form-group">
+                        <label for="availability_status">Availability Status</label>
+                        <select class="form-control {% if form.availability_status.errors %}is-invalid{% endif %}" id="availability_status" name="availability_status" required>
+                            <option value="available" {% if form.availability_status.value == 'available' %}selected{% endif %}>Available</option>
+                            <option value="not_available" {% if form.availability_status.value == 'not_available' %}selected{% endif %}>Not Available</option>
+                        </select>
+                        {% for error in form.availability_status.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="d-flex justify-content-center mt-4">
+                        <button type="submit">Create Profile</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html> 

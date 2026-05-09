@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Offline Appointment</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: white;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 25px;
+        }
+
+        form label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 5px;
+            margin-top: 15px;
+        }
+
+        form input[type="text"],
+        form input[type="tel"],
+        form input[type="date"],
+        form input[type="time"],
+        form select,
+        form textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccd0d5;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        form textarea {
+            resize: vertical;
+            height: 80px;
+        }
+
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .success {
+            background-color: #d4edda;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid #28a745;
+            color: #155724;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Book Offline Appointment</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="success">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="id_patient_name">Patient Name</label>
+            {{ form.patient_name }}
+
+            <label for="id_patient_phone">Patient Phone</label>
+            {{ form.patient_phone }}
+
+            <label for="id_doctor">Doctor</label>
+            {{ form.doctor }}
+
+            <label for="id_appointment_date">Appointment Date</label>
+            {{ form.appointment_date }}
+
+            <label for="id_appointment_time">Appointment Time</label>
+            {{ form.appointment_time }}
+
+            <label for="id_disease">Disease / Condition</label>
+            {{ form.disease }}
+
+            <label for="id_status">Status</label>
+            {{ form.status }}
+
+            <button type="submit">Book Appointment</button>
+        </form>
+    </div>
+</body>
+</html>
